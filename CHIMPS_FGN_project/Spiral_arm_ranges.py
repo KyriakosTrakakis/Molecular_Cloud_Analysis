@@ -63,7 +63,7 @@ print(arm_df.round(3))
 
 
 R0 = 8.15
-l_min, l_max = 17, 47
+l_min, l_max = 10, 50
 
 results = []
 selected_points = {}
@@ -122,7 +122,8 @@ print(arm_df.round(3))
 
 
 R0 = 8.15
-l_min, l_max = 250, 355
+#l_min, l_max = 250, 355
+l_min, l_max = 310, 350
 
 results = []
 selected_points = {}
@@ -172,7 +173,6 @@ for arm, params in arms.items():
 
 arm_df = pd.DataFrame(results)
 
-# %%
 print('\t \t Mopra case')
 
 print(arm_df.round(3))
