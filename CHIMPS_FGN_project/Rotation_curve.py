@@ -2,10 +2,28 @@ import numpy as np
 from astropy.io import fits
 from astropy.table import Table
 from math import sin, cos, tan, radians, sqrt, pi
+import pandas as pd
 
 # Load FITS table
-with fits.open("FGN_027_037_23arcsec_aligned_SNR_min_del_2_parallel_clusters_table.fits") as hdul:
-    data = Table(hdul[1].data)
+#with fits.open("FGN_027_037_23arcsec_aligned_SNR_min_del_2_parallel_clusters_table.fits") as hdul:
+#    data = Table(hdul[1].data)
+
+with open("/Users/kyriakos.trakakis/Downloads/Other_stuff/HiGAL_360_clump_catalogue.tab", "r") as f:
+    header = f.readline()
+
+columns = [
+    col.strip()
+    for col in header.strip().strip("|").split("|")
+]
+
+data = pd.read_csv(
+    "/Users/kyriakos.trakakis/Downloads/Other_stuff/HiGAL_360_clump_catalogue.tab",
+    sep=r"\s+",
+    skiprows=3,
+    names=columns,
+    na_values=["-"],
+    low_memory=False
+)
 
 # Constants
 a1, a2, a3 = 1.0077, 0.0394, 0.0071  # Brand & Blitz (1993)
@@ -25,7 +43,8 @@ dist_method = np.zeros(n, dtype=int)
 
 # Step 1: Rotation Curve + Near/Far Distance Calculation
 for i in range(n):
-    l, b, V = data['x_cen'][i], data['y_cen'][i], data['v_cen'][i]/1000
+    #l, b, V = data['x_cen'][i], data['y_cen'][i], data['v_cen'][i]/1000
+    l, b, V = data['GLON'][i], data['GLAT'][i], data['VLSR'][i]
     
     Ri = 0.5
     while True:
@@ -63,8 +82,10 @@ for i in range(n):
 for i in range(n):
     if dist_method[i] != 0:
         continue
-    l = data['x_cen'][i]
-    V = data['v_cen'][i]
+   # l = data['x_cen'][i]
+   # V = data['v_cen'][i]
+    l = data['GLON'][i]
+    V = data['VLSR'][i]
     tan_vel = theta0 * sin(radians(l))
     if abs(V - tan_vel) < 10 and (far_dist[i] - near_dist[i]) <= 1.0:
         distance[i] = (near_dist[i] + far_dist[i]) / 2
@@ -75,7 +96,8 @@ for i in range(n):
 for i in range(n):
     if dist_method[i] != 0:
         continue
-    b = data['y_cen'][i]
+   # b = data['y_cen'][i]
+    b = data['GLAT'][i]
     z = far_dist[i] * 1000 * tan(radians(b))  # pc
     if abs(z) > 120:
         distance[i] = near_dist[i]
@@ -89,4 +111,4 @@ data['distance'] = distance
 data['dist_method'] = dist_method
 
 # Save output
-#data.write("FGN_027_037_kinematic_distances_all_methods.fits", overwrite=True)
+data.to_csv("Users/kyriakos.trakakis/Downloads/Other_stuff/HiGAL_360_clump_catalogue_newdist.csv", overwrite=True)
