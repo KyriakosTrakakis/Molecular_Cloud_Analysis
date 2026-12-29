@@ -10,7 +10,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from astropy.io import fits
 
-dataset = "FGN_out"
+dataset = "Inner FUGIN"
 ratio_all = np.array([3.26])
 
 if dataset == "FGN_CHIMPS":
@@ -123,14 +123,14 @@ elif dataset == "Mopra":
         
         
         
-elif dataset == "FGN_in":
+elif dataset == "Inner FUGIN":
     path_13 = "/Users/kyriakos.trakakis/Downloads/FUGIN_data/13CO/"
     path_12 = "/Users/kyriakos.trakakis/Downloads/FUGIN_data/12CO/"
-    regions = ["010_020", "020_030", "030_040", "040_050"]
+    regions = ["10-20", "20-30", "30-40", "40-50"]
     
     for region in regions:
-        data_file_13 = path_13 + f"FGN_13CO_{region}_23arcsec_trimmed.fits"
-        data_file_12 = path_12 + f"FGN_12CO_{region}_23arcsec_trimmed.fits"
+        data_file_13 = path_13 + f"FGN_{region}_13CO_23arcsec.fits"
+        data_file_12 = path_12 + f"FGN_{region}_12CO_23arcsec.fits"
         
         with fits.open(data_file_13) as hdul:
             data_13        = hdul[0].data
@@ -243,7 +243,7 @@ plt.axvline(np.nanmean(ratio_all), color="orange", ls="--", lw=2,
 
 plt.xlabel("12 / 13 Ratio")
 plt.ylabel("Number of Pixels normalised to mode")
-plt.title(f"All {dataset} data ratio Distribution for S/N > 2")
+plt.title(rf"{dataset} $^{{12}}CO / ^{{13}}CO$ ratio distribution for S/N > 2")
 plt.legend()
 plt.xlim([0, ratio_all.max()+0.25])
 plt.grid(alpha=0.25)

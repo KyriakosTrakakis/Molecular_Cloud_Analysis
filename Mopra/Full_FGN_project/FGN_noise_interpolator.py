@@ -18,8 +18,8 @@ from scipy.ndimage import distance_transform_edt
 
 fits_hdu.image = fits_hdu_image
 
-region = "040"
-path   = "/Users/kyriakos.trakakis/Downloads/FUGIN_data/13CO/"
+region = "16"
+path   = "/Users/kyriakos.trakakis/Downloads/"
 
 emission_file = path + f"FGN_13CO_{region}_23arcsec.fits"
 noise_file    = path + f"FGN_13CO_{region}_rms_23arcsec.fits"
